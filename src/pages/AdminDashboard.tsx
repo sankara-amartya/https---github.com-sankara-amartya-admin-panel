@@ -4,10 +4,10 @@ import AdminTeachersTab from "../components/admin/AdminTeachersTab";
 import AdminStudentsTab from "../components/admin/AdminStudentsTab";
 import { LogOut, Sun, Moon, Users, GraduationCap, LayoutDashboard } from "lucide-react";
 import { auth } from "../firebase";
-import { signOut } from "firebase/auth";
+// import { signOut } from "firebase/auth";
 
 const AdminDashboard: React.FC = () => {
-  const { user } = useAuth();
+  const { user, mockLogout } = useAuth();
   const [activeTab, setActiveTab] = useState<"teachers" | "students">("teachers");
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
 
@@ -49,7 +49,7 @@ const AdminDashboard: React.FC = () => {
               <p className="text-[10px] text-primary-500 uppercase tracking-widest font-black mt-1">Full Root Access</p>
             </div>
             <button 
-              onClick={() => signOut(auth)}
+              onClick={() => mockLogout()}
               className="p-3 text-gray-400 hover:text-danger hover:bg-danger/10 rounded-2xl transition-all active:scale-90"
               title="Terminate Admin Session"
             >

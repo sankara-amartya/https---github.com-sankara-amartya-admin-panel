@@ -5,11 +5,11 @@ import StudentSidebar from "../components/teacher/StudentSidebar";
 import StudentDetail from "../components/teacher/StudentDetail";
 import { LogOut, Sun, Moon } from "lucide-react";
 import { auth } from "../firebase";
-import { signOut } from "firebase/auth";
+// import { signOut } from "firebase/auth";
 
 
 const TeacherDashboard: React.FC = () => {
-  const { user } = useAuth();
+  const { user, mockLogout } = useAuth();
   const { data: students = [], isLoading } = useStudents(user?.uid);
   const [selectedStudentId, setSelectedStudentId] = useState<string | null>(null);
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
@@ -60,7 +60,7 @@ const TeacherDashboard: React.FC = () => {
               <p className="text-[10px] text-primary-500 uppercase tracking-widest font-black mt-1">Authorized Teacher</p>
             </div>
             <button 
-              onClick={() => signOut(auth)}
+              onClick={() => mockLogout()}
               className="p-3 text-gray-400 hover:text-danger hover:bg-danger/10 rounded-2xl transition-all active:scale-90"
               title="Terminate Session"
             >

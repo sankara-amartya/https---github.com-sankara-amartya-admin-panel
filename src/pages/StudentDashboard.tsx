@@ -8,13 +8,13 @@ import SessionBarChart from "../components/shared/SessionBarChart";
 import ExamTable from "../components/shared/ExamTable";
 import { LogOut, Sun, Moon, Award, BookOpen, Activity, Command } from "lucide-react";
 import { auth, db } from "../firebase";
-import { signOut } from "firebase/auth";
+// import { signOut } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { useQuery } from "@tanstack/react-query";
 import type { UserProfile } from "../app-types";
 
 const StudentDashboard: React.FC = () => {
-  const { user } = useAuth();
+  const { user, mockLogout } = useAuth();
   const { data: sessions = [] } = useSessions(user?.uid || "");
   const { data: exams = [] } = useExams(user?.uid || "");
   const [darkMode, setDarkMode] = useState(localStorage.getItem("theme") === "dark");
@@ -69,7 +69,7 @@ const StudentDashboard: React.FC = () => {
               <p className="text-sm font-black dark:text-white leading-none">{user?.displayName || "Asset Beta"}</p>
               <div className="mt-1.5"><LevelBadge level={studentDoc?.currentLevel || "A1"} /></div>
             </div>
-            <button onClick={() => signOut(auth)} className="p-3 text-gray-400 hover:text-danger hover:bg-danger/10 rounded-2xl transition-all active:scale-90" title="Terminate Session"><LogOut size={20} /></button>
+            <button onClick={() => mockLogout()} className="p-3 text-gray-400 hover:text-danger hover:bg-danger/10 rounded-2xl transition-all active:scale-90" title="Terminate Session"><LogOut size={20} /></button>
           </div>
         </div>
       </nav>
